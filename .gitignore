@@ -1,0 +1,28 @@
+# Local build / IDE / Python
+/build*/
+/out/
+CMakeFiles/
+CMakeCache.txt
+*.elf
+*.obj
+*.o
+*.a
+*.map
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+
+# Original or locally generated game data; never commit by default
+/mm.skool
+/src/rooms_data.h
+/src/rooms_data.tmp
+
+# Personal media and records; keep only tracked examples and instructions
+/assets/*
+!/assets/README.md
+!/assets/audio.cfg
+!/assets/title_sync.cfg
+highscore.txt
+highscore.bak
+*.zip

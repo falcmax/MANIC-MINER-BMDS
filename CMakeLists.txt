@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.21)
+project(manic_miner VERSION 1.0.0 LANGUAGES C ASM)
+
+set(BMDS_ROOT "C:/bmds" CACHE PATH "BMDS repository root")
+if(NOT EXISTS "${BMDS_ROOT}/sdk/cmake/BmdsProgram.cmake")
+    message(FATAL_ERROR "BMDS SDK not found. Set -DBMDS_ROOT=<path>.")
+endif()
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/rooms_data.h")
+    message(FATAL_ERROR "Missing src/rooms_data.h. Run prepare_levels.bat or python tools/prepare_levels.py first.")
+endif()
+include("${BMDS_ROOT}/sdk/cmake/BmdsProgram.cmake")
+bmds_add_program(manic_miner SOURCES src/main.c STACK_SIZE 65536 DISPLAY)
